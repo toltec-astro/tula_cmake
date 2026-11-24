@@ -24,6 +24,11 @@ packages:
       - spec: cmake@3.28.3
         prefix: /usr
     buildable: false
+  curl:
+    externals:
+      - spec: curl@8.5.0
+        prefix: /usr
+    buildable: false
   eigen:
     externals:
       - spec: eigen@3.4.0
