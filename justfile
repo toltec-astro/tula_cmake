@@ -60,7 +60,7 @@ check spack="spack": unit
     just spack-matrix "{{ spack }}"
 
 # Build, test and consume each Tula component case under GCC 14 and LLVM 20.
-# The cases and their closures come from Tula's `tests/components.yaml`.
+# The cases are `core` and each component variant of the `tula` recipe.
 # Spack keeps the caller's Python, not the runner's isolated one.
 tula-matrix spack="spack" case="all" compiler="all": environment-manifests
     SPACK_PYTHON="${SPACK_PYTHON:-$(command -v python3)}" \

@@ -27,7 +27,7 @@ one part of the specification (`design/spec.md`).
 | --- | --- | --- |
 | `just unit` | TulaCMake installs; a fixture producer and a separate consumer use the installed functions; every repository-owned Spack include resolves | CMake conventions |
 | `just spack-matrix` | Two vertical-slice environments constrain direct and transitive variants from the root | Spack recipes |
-| `just tula-matrix` | Each Tula case: the concrete graph matches the declared closure, the package tests pass, the installed consumers run, a component outside the closure fails `find_package`; the adapter-only consumer where the closure has its adapters | Acceptance gates |
+| `just tula-matrix` | Each Tula component alone (`tula+<component>`, with OpenMP on and off where `perflibs` is enabled): package tests, its installed consumer, a missing component fails `find_package`; a core-only Tula has no library dependency; the adapter-only consumer where the graph has its adapters | Acceptance gates |
 | `just tula-ccfits-matrix` | `tula_deps::ccfits` with system and Spack-built CCfits and CFITSIO | Dependency adapters |
 | `just acceptance-matrix` | Tula, Kidscpp and Citlali package tests, their required real-data tests, installed consumers and the installed CLI | Acceptance gates |
 | `just snapshot-matrix` | The chain from immutable commits, no develop source; the CLI reports the profile and lock | Acceptance gates |
@@ -73,14 +73,14 @@ Spack writes `spack.lock`, `.spack-view/` and `.spack-stage/` beside each
 with a `tolteca_deploy` location instead.
 
 `tula-matrix` writes its environments to `build/tula-matrix/<case>/<compiler>/`
-from Tula's `tests/components.yaml` and the `spack_repo/develop.yaml` files
-of TulaCMake and Tula.
+with the `spack_repo/develop.yaml` files of TulaCMake and Tula. Its cases are
+`core` and each component variant of the `tula` recipe; each needs an
+installed consumer `tests/<component>_consumer/` in Tula.
 
 ## Add a Tula component case
 
 1. Add an adapter in `packages/` only where the component needs a library
    that has none.
-2. In Tula, add the component's variant and edges, an installed consumer
-   `tests/<component>_consumer/`, and the component and its case in
-   `tests/components.yaml`.
+2. In Tula, add the component's variant and edges and an installed consumer
+   `tests/<component>_consumer/`.
 3. Run `just tula-matrix spack <component>`.
