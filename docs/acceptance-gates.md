@@ -27,12 +27,7 @@ one part of the specification (`design/spec.md`).
 | --- | --- | --- |
 | `just unit` | TulaCMake installs; a fixture producer and a separate consumer use the installed functions; every repository-owned Spack include resolves | CMake conventions |
 | `just spack-matrix` | Two vertical-slice environments constrain direct and transitive variants from the root | Spack recipes |
-| `just tula-component-matrix` | `tula+ecsv` closure, adapter-only consumer, installed component consumer, real tune reports, missing-component failure | Dependency adapters |
-| `just tula-perflibs-matrix` | `tula+perflibs` with OpenMP on and off | Dependency adapters |
-| `just tula-enum-cli-matrix` | `tula+enum` and `tula+cli` closures | Dependency adapters |
-| `just tula-netcdf-matrix` | `tula+netcdf` closure with file I/O | Dependency adapters |
-| `just tula-grppi-matrix` | `tula+grppi` with OpenMP on and off | Dependency adapters |
-| `just tula-fitting-matrix` | `tula+fitting` closure with Ceres | Dependency adapters |
+| `just tula-matrix` | Each Tula case: the concrete graph matches the declared closure, the package tests pass, the installed consumers run, a component outside the closure fails `find_package`; the adapter-only consumer where the closure has its adapters | Acceptance gates |
 | `just tula-ccfits-matrix` | `tula_deps::ccfits` with system and Spack-built CCfits and CFITSIO | Dependency adapters |
 | `just acceptance-matrix` | Tula, Kidscpp and Citlali package tests, their required real-data tests, installed consumers and the installed CLI | Acceptance gates |
 | `just snapshot-matrix` | The chain from immutable commits, no develop source; the CLI reports the profile and lock | Acceptance gates |
@@ -40,9 +35,12 @@ one part of the specification (`design/spec.md`).
 | `just check` | `unit` and `spack-matrix` | |
 
 Each `tula-*`, `acceptance` and `snapshot` gate runs GCC 14 and LLVM 20.
-`citlali-real-workdir` takes `compiler=gcc14` (default) or `compiler=llvm20`
-and needs `acceptance-matrix` first. Every recipe takes `spack=<path>` to use
-another Spack.
+Every Spack gate takes the Spack command as its first argument
+(`just tula-matrix ~/spack/bin/spack`). `tula-matrix` also takes a case name
+and a lane (`just tula-matrix spack fitting gcc14`); both default to `all`.
+`citlali-real-workdir` takes the lane (`gcc14` by default) and needs
+`acceptance-matrix` first. The container's `/opt/spack` installs into a store that only
+root can write; run the gates with a Spack the user can install with.
 
 A gate fails when a test fails, or when a required real-data test did not run
 or did not pass. Other tests may skip; for example, Citlali skips the tests
@@ -55,7 +53,7 @@ location, not by these gates.
 
 ```text
 environments/
-├── integration/<gate>/<case>/spack.yaml     one case of a focused gate
+├── integration/tula_ccfits/<case>/          one CCfits provider case
 └── acceptance/
     ├── config/                              shared configuration scopes
     ├── development/{gcc14,llvm20}/          the chain from the sibling checkouts
@@ -74,13 +72,15 @@ Spack writes `spack.lock`, `.spack-view/` and `.spack-stage/` beside each
 `spack.yaml`; Git ignores them. These environments are test fixtures; deploy
 with a `tolteca_deploy` location instead.
 
-## Add a Tula component gate
+`tula-matrix` writes its environments to `build/tula-matrix/<case>/<compiler>/`
+from Tula's `tests/components.yaml` and the `spack_repo/develop.yaml` files
+of TulaCMake and Tula.
+
+## Add a Tula component case
 
 1. Add an adapter in `packages/` only where the component needs a library
    that has none.
-2. Add the component target and its variant edges in Tula.
-3. Add `environments/integration/tula_<component>/{gcc14,llvm20}/spack.yaml`
-   with only `tula+<component>` as the root.
-4. Add a recipe to the `justfile` that checks the minimal concrete graph and
-   the excluded heavy dependencies, runs the package tests and builds an
-   installed consumer.
+2. In Tula, add the component's variant and edges, an installed consumer
+   `tests/<component>_consumer/`, and the component and its case in
+   `tests/components.yaml`.
+3. Run `just tula-matrix spack <component>`.

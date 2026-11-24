@@ -17,12 +17,13 @@ tula_cmake/
 │   ├── tula_downstream/      smallest installed application that uses it
 │   └── spack/                vertical-slice environments and their recipe repository
 ├── environments/
-│   ├── integration/<gate>/<case>/spack.yaml   focused gate environments
+│   ├── integration/tula_ccfits/<case>/spack.yaml   CCfits provider environments
 │   └── acceptance/
 │       ├── config/           configuration scopes the environments include
 │       ├── development/      local-source chain, GCC 14 and LLVM 20
 │       └── snapshot/unity/   immutable-source chain, GCC 14 and LLVM 20
-├── tests/                    CMake fixture, consumers, manifest checker
+├── tests/                    CMake fixture, consumers, manifest checker,
+│                             tula-matrix runner
 └── justfile                  the gates
 ```
 

@@ -126,7 +126,7 @@ before a change lands.
   | --- | --- |
   | `unit` | TulaCMake installs; a separate producer and consumer use the installed functions; every repository-owned Spack include resolves |
   | `spack-matrix` | A root spec constrains direct and transitive variants with no forwarding |
-  | `tula-*-matrix` | Each Tula component concretizes to its minimal closure, excludes unrelated heavy dependencies, and serves an installed consumer; a missing component fails `find_package` |
+  | `tula-matrix` | Each Tula component concretizes to the closure Tula declares, with no package of another component, and serves an installed consumer; a component outside the closure fails `find_package` |
   | `tula-ccfits-matrix` | `tula_deps::ccfits` serves the same consumer with external and Spack-built providers |
   | `acceptance-matrix` | The Tula, Kidscpp and Citlali package tests pass, their named real-data tests run and pass, and installed consumers and the installed CLI work |
   | `snapshot-matrix` | The chain builds from immutable commits with no develop source, and the CLI reports the active profile and lock |
