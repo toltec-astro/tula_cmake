@@ -86,9 +86,12 @@ features with Spack variants on the root spec.
 - Each source repository owns the recipes for its packages in
   `spack_repo/toltec/<namespace>/` (Spack package API v2). TulaCMake's
   repository `toltec.tula_cmake` holds the recipes for `tula-cmake`, the
-  shared adapters, and the NetCDF C++4 override with its patch. It holds no
-  recipe of another repository. Adapters that only Tula components use are
-  Tula's.
+  shared adapters, and overrides of Spack's builtin recipes. It holds no
+  recipe of another TolTEC repository. Adapters that only Tula components use
+  are Tula's.
+- An override inherits the builtin recipe. It only repairs a build that the
+  TolTEC packages need, or stops a build from using a host library that is not
+  in its spec. The overrides are Ceres Solver, glog, NetCDF C and NetCDF C++4.
 - A recipe owns the versions and source identity, patches for those
   versions, variants, conditional dependency edges, the mapping from variants
   to CMake cache variables, the dependency types, and package-specific build

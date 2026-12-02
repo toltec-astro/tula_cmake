@@ -67,6 +67,17 @@ directly from its recipe.
   for 4.3.1: the upstream CMake project imports the NetCDF C target before it
   defines the `hdf5::hdf5_hl` target that this import needs. The patch defines
   that target from CMake's HDF5 HL libraries first.
+- Three overrides stop CMake from using optional host libraries that are not
+  in the spec:
+  - `ceres_solver` depends on BLAS, and passes the LAPACK and BLAS libraries of
+    the spec to CMake. Without them, CMake's `FindLAPACK` also searches the
+    host and takes FlexiBLAS before OpenBLAS.
+  - `glog` disables the search for libunwind. Its recipe has no libunwind
+    dependency.
+  - `netcdf_c` enables libxml2 only with `+dap` in its CMake builds. The
+    builtin recipe does this only in its Autotools builds. The override also
+    removes the line in `ncgen/CMakeLists.txt` that leaves the dependencies
+    out of the RPATH of `ncgen`.
 
 ## Gate environments
 

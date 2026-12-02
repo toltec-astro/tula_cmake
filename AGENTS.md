@@ -17,7 +17,8 @@ package chain. Zhiyuan Ma <zhiyuanma@umass.edu> is the maintainer.
 ## Ownership
 
 - TulaCMake owns the CMake functions, the `tula_deps::` adapters and their
-  recipes, the `netcdf-cxx4` recipe override, and the gate environments.
+  recipes, the overrides of Spack's builtin recipes, and the gate
+  environments.
 - Spack owns dependency resolution, variants, sources and the concrete
   graph. Tula owns the `tula::` components. Tula, Kidscpp, Citlali and Tlaloc
   each own their recipes and behavior tests.

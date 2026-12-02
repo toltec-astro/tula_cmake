@@ -16,9 +16,10 @@ variants on its root specs.
         └── <patches>
 ```
 
-TulaCMake's repository is `toltec.tula_cmake`: `tula-cmake`, the adapters
-and an override of `netcdf-cxx4` with one patch. Tula, Kidscpp, Citlali and
-Tlaloc each have their own. An environment lists the inner directory, the one
+TulaCMake's repository is `toltec.tula_cmake`: `tula-cmake`, the adapters,
+and overrides of Spack's recipes for `ceres-solver`, `glog`, `netcdf-c` and
+`netcdf-cxx4`. An environment that lists the repository uses these overrides.
+Tula, Kidscpp, Citlali and Tlaloc each have their own repository. An environment lists the inner directory, the one
 that contains `repo.yaml`:
 
 ```yaml
