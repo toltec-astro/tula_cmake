@@ -71,13 +71,16 @@ directly from its recipe.
   in the spec:
   - `ceres_solver` depends on BLAS, and passes the LAPACK and BLAS libraries of
     the spec to CMake. Without them, CMake's `FindLAPACK` also searches the
-    host and takes FlexiBLAS before OpenBLAS.
+    host and takes FlexiBLAS before OpenBLAS. From 2.2 it sets
+    `EIGENMETIS=OFF`: the recipe has no METIS dependency.
   - `glog` disables the search for libunwind. Its recipe has no libunwind
     dependency.
-  - `netcdf_c` enables libxml2 only with `+dap` in its CMake builds. The
-    builtin recipe does this only in its Autotools builds. The override also
-    removes the line in `ncgen/CMakeLists.txt` that leaves the dependencies
-    out of the RPATH of `ncgen`.
+  - `netcdf_c` enables libxml2 only with `+dap` in its CMake builds, and
+    disables the search for Szip, Zstd and Blosc when their variants are off.
+    The builtin recipe does this only in its Autotools builds. NetCDF 4.9.3
+    searches these libraries whatever its filter options say. The override
+    also removes the line in `ncgen/CMakeLists.txt` that leaves the
+    dependencies out of the RPATH of `ncgen`.
 
 ## Gate environments
 

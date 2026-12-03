@@ -21,12 +21,20 @@ class NetcdfC(BuiltinNetcdfC):
 
 
 class CMakeBuilder(BuiltinCMakeBuilder):
-    """Builtin CMake builder that does not use a host libxml2."""
+    """Builtin CMake builder that does not use host libxml2 or filter libraries."""
 
     def cmake_args(self) -> list[str]:
-        """Use libxml2 only with DAP, as the builtin Autotools builder does."""
+        """Use libxml2 and the filter libraries only with their variants.
+
+        The builtin Autotools builder does the same. Without a variant, the
+        recipe has no dependency, so CMake can only find the host's library.
+        """
         args = super().cmake_args()
         if self.spec.satisfies("@4.9.0:"):
             prefix = "NETCDF_" if self.spec.satisfies("@4.9.3:") else ""
             args.append(self.define_from_variant(f"{prefix}ENABLE_LIBXML2", "dap"))
+            for variant in ("szip", "zstd", "blosc"):
+                if self.spec.satisfies(f"~{variant}"):
+                    name = variant.capitalize()  # Szip, Zstd, Blosc
+                    args.append(self.define(f"CMAKE_DISABLE_FIND_PACKAGE_{name}", True))
         return args
